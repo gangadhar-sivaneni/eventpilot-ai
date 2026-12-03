@@ -30,6 +30,10 @@ jobs:
       - name: Check configuration
         if: env.SUPABASE_URL == '' || env.SUPABASE_SECRET_KEY == ''
         run: echo "::notice title=Worker Paused::Set both SUPABASE_URL and SUPABASE_SECRET_KEY repository secrets to enable background runs."
+      - name: Check Supabase is reachable
+        if: env.SUPABASE_URL != '' && env.SUPABASE_SECRET_KEY != ''
+        # an unreachable DB (paused/deleted project, outage) skips the run instead of failing it and emailing every 10 minutes
+        run: curl -s -o /dev/null --max-time 15 "$SUPABASE_URL/rest/v1/" || { echo "::warning title=Supabase unreachable::Skipping worker run; restore the Supabase project."; echo "DB_DOWN=1" >> "$GITHUB_ENV"; }
       - uses: actions/setup-python@v5
         if: env.SUPABASE_URL != '' && env.SUPABASE_SECRET_KEY != ''
         with:
@@ -45,10 +49,10 @@ jobs:
         if: env.SUPABASE_URL != '' && env.SUPABASE_SECRET_KEY != ''
         continue-on-error: true
       - run: python discovery.py
-        if: env.SUPABASE_URL != '' && env.SUPABASE_SECRET_KEY != '' && (github.event_name != 'schedule' || github.event.schedule == '*/10 * * * *')
+        if: env.DB_DOWN != '1' && env.SUPABASE_URL != '' && env.SUPABASE_SECRET_KEY != '' && (github.event_name != 'schedule' || github.event.schedule == '*/10 * * * *')
       - run: python match_users.py
-        if: env.SUPABASE_URL != '' && env.SUPABASE_SECRET_KEY != '' && !cancelled() && (github.event_name != 'schedule' || github.event.schedule == '17 */2 * * *')
+        if: env.DB_DOWN != '1' && env.SUPABASE_URL != '' && env.SUPABASE_SECRET_KEY != '' && !cancelled() && (github.event_name != 'schedule' || github.event.schedule == '17 */2 * * *')
       - run: python notify.py
-        if: env.SUPABASE_URL != '' && env.SUPABASE_SECRET_KEY != '' && !cancelled() && (github.event_name != 'schedule' || github.event.schedule == '17 */2 * * *')
+        if: env.DB_DOWN != '1' && env.SUPABASE_URL != '' && env.SUPABASE_SECRET_KEY != '' && !cancelled() && (github.event_name != 'schedule' || github.event.schedule == '17 */2 * * *')
       - run: python cleanup.py
-        if: env.SUPABASE_URL != '' && env.SUPABASE_SECRET_KEY != '' && !cancelled()
+        if: env.DB_DOWN != '1' && env.SUPABASE_URL != '' && env.SUPABASE_SECRET_KEY != '' && !cancelled()
