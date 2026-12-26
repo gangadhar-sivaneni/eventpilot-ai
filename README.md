@@ -9,7 +9,7 @@
 [![Turbopack](https://img.shields.io/badge/Turbopack-Enabled-blueviolet)](https://turbo.build/pack)
 [![License: MIT](https://img.shields.io/badge/License-MIT-gray.svg)](LICENSE)
 
-[Live demo](https://eventpilot-agent.vercel.app)
+[Live demo](https://eventpilot.gangadharsivaneni.tech/)
 
 <img src="docs/screenshot.png" alt="EventPilot AI home page" width="100%">
 
