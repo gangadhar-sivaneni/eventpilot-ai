@@ -9,6 +9,10 @@
 [![Turbopack](https://img.shields.io/badge/Turbopack-Enabled-blueviolet)](https://turbo.build/pack)
 [![License: MIT](https://img.shields.io/badge/License-MIT-gray.svg)](LICENSE)
 
+[Live demo](https://eventpilot-agent.vercel.app)
+
+<img src="docs/screenshot.png" alt="EventPilot AI home page" width="100%">
+
 **EventPilot AI** is an autonomous technology event discovery radar, multi-channel alert engine, and human-in-the-loop registration co-pilot. It continuously monitors hackathons, technical symposiums, and engineering conferences across Hyderabad, India, and global online ecosystems, matches events against personal developer preference profiles, and prepares registration forms with deterministic field mapping.
 
 > [!IMPORTANT]
